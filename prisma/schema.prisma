@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Movie {
+  id        String     @id @default(cuid())
+  title     String
+  showtimes Showtime[]
+  createdAt DateTime   @default(now())
+}
+
+model Showtime {
+  id        String   @id @default(cuid())
+  datetime  DateTime
+  movie     Movie    @relation(fields: [movieId], references: [id])
+  movieId   String
+  bookings  Booking[]
+}
+
+model Booking {
+  id         String   @id @default(cuid())
+  showtime   Showtime @relation(fields: [showtimeId], references: [id])
+  showtimeId String
+  seats      String   // comma-separated seat IDs e.g. "R1S1,R1S2"
+  createdAt  DateTime @default(now())
+}
+
+---
